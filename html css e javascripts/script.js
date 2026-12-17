@@ -2,9 +2,9 @@
 
 var tl = gsap.timeline({
     scrollTrigger:{
-        trigger: '.two', //começo da animação
-        start: '0% 95%',
-        end: '70% 50%',
+        trigger: '.two', // QUANDO APARECE A SEÇÃO TWO COMEÇA A ANIMAÇÃO
+        start: '0% 95%', //  QUANDO APARECE 95% NA SEÇÃO TWO (START)
+        end: '70% 50%', //  
         scrub: true,
         markers: true, //DEPURAÇÃO
     }
@@ -71,12 +71,63 @@ var tl2 = gsap.timeline({
 });
 
 
-tl2.to(
-    '#lemon',
+tl2.from(
+    '.lemon1',
     {
         rotate: '-90deg', // INICIA O ELEMENTO FORA DA TELA, Á ESQUERDA (-100%)
         left: '-100%', // INICIA O ELEMENTO LIGEIRAMENTE ABAIXO DA TELA (110% D0 TOPO)
         top: '110%', //  INICIA O ELEMENTO COM CLASSE 'lemon' ROTACIONADO
+    },
+    'ca'
+);
+
+tl2.from(
+    '#cocacola',
+    {
+        rotate: '-90deg',
+        left: '-100%',
+        top: '110%',
+    },
+    'ca' // SICRONIZAR COM A ANIMAÇÃO NOMEADA 'ca'
+
+);
+
+tl2.from(
+    '.lemon2',
+    {
+        rotate: '90deg',
+        left: '100%',
+        top: '110%',
+    },
+    'ca'
+);
+
+tl2.from(
+    '#pepsi',
+    {
+        rotate: '90deg',
+        left: '100%',
+        top: '110%',
+    },
+    'ca'
+);
+
+tl2.to(
+    '#laranga-contada',
+    {
+        width: '18%',
+        left: '42%',
+        top: '204%',
+    },
+    'ca'
+);
+
+tl2.to(
+    '#fanta',
+    {
+        width: '35%',
+        left: '33%',
+        top: '212%',
     },
     'ca'
 );
